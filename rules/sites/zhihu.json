@@ -6,7 +6,8 @@
     { "id": "home", "label": "首页", "match": "^www\\.zhihu\\.com/(?:follow)?/?(?:\\?|$)" },
     { "id": "question", "label": "回答", "match": "^www\\.zhihu\\.com/question/" },
     { "id": "search", "label": "搜索", "match": "^www\\.zhihu\\.com/search" },
-    { "id": "zhuanlan", "label": "专栏", "match": "^zhuanlan\\.zhihu\\.com/" }
+    { "id": "zhuanlan", "label": "专栏", "match": "^zhuanlan\\.zhihu\\.com/" },
+    { "id": "people", "label": "个人主页", "match": "^www\\.zhihu\\.com/people/" },
   ],
   "style": [
     { "id": "rule-1jbn32m", "page": "question", "sel": ".Question-main", "at": "主要内容", "what": "让问题页主内容区域铺满可用宽度，并收紧内部栏间距。", "css": { "width": "100%", "max-width": "none", "min-width": "0", "box-sizing": "border-box", "margin-left": "0", "margin-right": "0", "padding-left": "0", "padding-right": "0" } },
@@ -43,6 +44,10 @@
     { "id": "zhihu-header-width", "page": "global", "sel": "div:has(> header.AppHeader)", "at": "顶栏", "what": "让顶部导航栏与页面内容左右对齐，避免右侧出现横向溢出。", "scope": { "except": ["zhuanlan"] }, "script": "zhihu-header-width", "title": "顶栏宽度自适应" },
     { "id": "rule-yrc8ik", "page": "zhuanlan", "sel": ".css-1ni4jcm, .css-c0fani, .css-kjzwqj", "at": "主要内容", "what": "正文及其父级宽度拉伸到 100%", "css": { "width": "100%" } },
     { "id": "rule-1frk4wu", "page": "zhuanlan", "sel": ".css-kjzwqj", "at": "主要内容", "what": "正文父级左右内边距清零", "css": { "padding-left": "0", "padding-right": "0" } }
+    { "id": "zhihu-people-header", "page": "people", "sel": ".PageHeader .ProfileMain-header", "at": "顶栏", "what": "顶栏宽度铺满并清除内边距。", "css": { "padding": "0", "width": "100%" } },
+    { "id": "zhihu-people-profile", "page": "people", "sel": ".ProfileHeader", "at": "主要内容 > 个人信息", "what": "个人信息区域铺满宽度并清除内边距。", "css": { "width": "100%", "padding": "0" } },
+    { "id": "zhihu-people-main", "page": "people", "sel": ".Profile-main", "at": "主要内容 > 动态", "what": "动态区域铺满宽度并清除内边距。", "css": { "padding": "0", "width": "100%" } },
+    { "id": "zhihu-people-main-column", "page": "people", "sel": ".Profile-mainColumn", "at": "主要内容 > 动态 > 正文", "what": "让动态正文占据剩余空间。", "css": { "flex": "1" } }
   ],
   "block": [
     { "id": "rule-1mlqvux", "page": "global", "sel": ".css-bkewaf", "at": "主要内容", "what": "右侧栏", "hosts": ["www.zhihu.com"] },
