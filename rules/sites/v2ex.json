@@ -1,0 +1,13 @@
+{
+  "id": "v2ex",
+  "name": "V2EX",
+  "hosts": ["v2ex.com"],
+  "pages": [
+    { "id": "home", "label": "首页" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-97ncu2", "page": "home", "sel": ".small", "at": "帖子流 > 帖子 > 信息", "what": "帖子信息" },
+    { "id": "rule-1ue9ptc", "page": "home", "sel": "td[width=\"24\"]", "at": "帖子流 > 帖子 > 头像", "what": "用户头像" }
+  ]
+}

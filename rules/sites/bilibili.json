@@ -1,0 +1,32 @@
+{
+  "id": "bilibili",
+  "name": "哔哩哔哩",
+  "hosts": ["bilibili.com"],
+  "pages": [
+    { "id": "home", "label": "首页" },
+    { "id": "video", "label": "播放" },
+    { "id": "dynamic", "label": "动态" }
+  ],
+  "style": [
+    { "id": "rule-1nv4fcr", "page": "dynamic", "sel": "main", "what": "宽度拉伸", "css": { "width": "100%", "max-width": "none", "min-width": "0", "box-sizing": "border-box", "margin-left": "0", "margin-right": "0", "flex": "1 1 100%", "grid-column": "1 / -1" }, "hosts": ["t.bilibili.com"] },
+    { "id": "bili-comment-content-padding", "page": "video", "sel": "#commentapp > bili-comments 的 Shadow DOM 内 #contents", "at": "评论区", "what": "收紧评论区内容顶部的空白，让评论内容更靠近上方导航。", "hosts": ["www.bilibili.com"], "script": "bilibili-comments", "title": "评论区内容顶部间距" },
+    { "id": "bili-comment-navbar-margin", "page": "video", "sel": "#commentapp > bili-comments > #header > bili-comments-header-renderer 的 Shadow DOM 内 #navbar", "at": "评论区", "what": "缩小评论区顶部导航栏下方的空白，让评论列表更紧凑。", "hosts": ["www.bilibili.com"], "script": "bilibili-comments", "title": "评论区导航栏间距" }
+  ],
+  "block": [
+    { "id": "rule-29gq4c", "page": "global", "sel": ".adblock-tips", "what": "检测到广告屏蔽器的提示", "hosts": ["www.bilibili.com"] },
+    { "id": "rule-u4clax", "page": "global", "sel": ".left-entry-main > :nth-child(n+4)", "at": "顶栏", "what": "保留前 3 项", "pos": "左侧" },
+    { "id": "rule-w7pds5", "page": "global", "sel": ".right-entry__main > :not(:nth-child(n+4):nth-child(-n+6))", "at": "顶栏", "what": "保留第 4 至第 6 项", "pos": "右侧" },
+    { "id": "rule-ft0ylz", "page": "home", "sel": ".recommended-swipe", "at": "卡片", "what": "轮播图", "pos": "左上角", "hosts": ["www.bilibili.com"] },
+    { "id": "rule-1y478gt", "page": "home", "sel": ".floor-single-card", "at": "卡片", "what": "分区推广", "hosts": ["www.bilibili.com"] },
+    { "id": "rule-2ddx29", "page": "home", "sel": ".feed-card:not(:has(.enable-no-interest))", "at": "卡片", "what": "初始加载的推广", "hosts": ["www.bilibili.com"] },
+    { "id": "rule-1ivmyp4", "page": "home", "sel": ".bili-feed-card:not(:has(.enable-no-interest))", "at": "卡片", "what": "下滑加载的推广", "hosts": ["www.bilibili.com"] },
+    { "id": "rule-7bwnnr", "page": "home", "sel": ".bili-live-card", "at": "卡片", "what": "直播", "hosts": ["www.bilibili.com"] },
+    { "id": "rule-lcteg2", "page": "video", "sel": ".video-resource-list", "what": "视频推广", "hosts": ["www.bilibili.com"] },
+    { "id": "bili-goods-comments", "page": "video", "sel": "bili-comment-thread-renderer:has([data-type=\"goods\"])", "at": "评论区", "what": "包含商品推广的评论", "hosts": ["www.bilibili.com"], "script": "bilibili-comments", "title": "商品标记评论" },
+    { "id": "bili-comment-footers", "page": "video", "sel": "bili-comment-renderer >>> #footer, bili-comment-reply-renderer >>> #footer", "at": "评论区", "what": "操作栏", "pos": "主评论和回复下方", "hosts": ["www.bilibili.com"], "script": "bilibili-comments", "title": "评论操作栏" },
+    { "id": "bili-comment-input", "page": "video", "sel": "bili-comments-header-renderer >>> #commentbox", "at": "评论区", "what": "评论框", "pos": "评论区顶部", "hosts": ["www.bilibili.com"], "script": "bilibili-comments", "title": "评论输入框" },
+    { "id": "bili-floating-comment-input", "page": "video", "sel": "bili-comments-header-renderer >>> .bili-comments-bottom-fixed-wrapper", "at": "评论区", "what": "悬浮评论框", "pos": "评论区底部", "hosts": ["www.bilibili.com"], "script": "bilibili-comments", "title": "悬浮评论输入框" },
+    { "id": "rule-dxpj8w", "page": "dynamic", "sel": "aside", "what": "右栏", "hosts": ["t.bilibili.com"] },
+    { "id": "rule-d9106o", "page": "dynamic", "sel": ".bili-dyn-publishing", "what": "发布", "hosts": ["t.bilibili.com"] }
+  ]
+}

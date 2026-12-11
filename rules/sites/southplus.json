@@ -1,0 +1,21 @@
+{
+  "id": "southplus",
+  "name": "南+",
+  "hosts": ["south-plus.net"],
+  "pages": [
+    { "id": "home", "label": "首页", "match": "^south-plus\\.net/simple/(?:index\\.php)?$" },
+    { "id": "tea", "label": "茶馆", "match": "^south-plus\\.net/simple/index\\.php\\?f9\\b" },
+    { "id": "post", "label": "帖子", "match": "^south-plus\\.net/simple/index\\.php\\?t\\d+" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-1xt1u1g", "page": "global", "sel": ".container>center", "at": "底部", "what": "切换桌面版按钮", "scope": { "only": ["tea", "post"] } },
+    { "id": "rule-3mf7kx", "page": "global", "sel": "body>center", "at": "底部", "what": "脚注", "scope": { "only": ["tea", "post"] } },
+    { "id": "rule-vjxeh2", "page": "global", "sel": ".pages", "at": "顶部", "what": "顶部翻页栏", "scope": { "only": ["tea", "post"] } },
+    { "id": "rule-1jowa6a", "page": "global", "sel": ".btn-danger", "at": "顶部 > 路径栏", "what": "发布主题按钮", "pos": "右上角", "scope": { "only": ["tea", "post"] } },
+    { "id": "rule-1dpuzhd", "page": "tea", "sel": ".by", "at": "信息流 > 信息", "what": "帖子发布时间等信息" },
+    { "id": "rule-18hcwqq", "page": "post", "sel": ".btn-outline-secondary", "at": "楼层", "what": "回复当前楼" },
+    { "id": "rule-17d5oq4", "page": "post", "sel": "form[name=\"FORM\"]", "what": "发布" },
+    { "id": "rule-yuxzo7", "page": "post", "sel": ".blockquote", "at": "楼层 > 资源", "what": "购买警告" }
+  ]
+}

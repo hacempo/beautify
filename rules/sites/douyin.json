@@ -1,0 +1,16 @@
+{
+  "id": "douyin",
+  "name": "抖音",
+  "hosts": ["douyin.com"],
+  "pages": [
+    { "id": "home", "label": "首页" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-1cbmdxm", "page": "home", "sel": ".VAQA49VP", "at": "评论区 > 评论", "what": "发布时间和发布地区", "pos": "底部，操作栏上方" },
+    { "id": "rule-2gstkk", "page": "home", "sel": ".Ctt1baq8", "at": "评论区 > 评论", "what": "操作栏", "pos": "底部" },
+    { "id": "rule-2qoo0e", "page": "home", "sel": ".comment-input-container", "at": "评论区", "what": "发布", "pos": "底部" },
+    { "id": "rule-lsxgn", "page": "home", "sel": ".semiTabrelated_card", "at": "评论区 > 顶栏", "what": "切换推荐" },
+    { "id": "rule-1ndr40u", "page": "home", "sel": ".semiTabai_card", "at": "评论区 > 顶栏", "what": "切换 AI" }
+  ]
+}

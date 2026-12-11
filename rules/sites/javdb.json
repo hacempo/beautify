@@ -1,0 +1,10 @@
+{
+  "id": "javdb",
+  "name": "JAVDB",
+  "hosts": ["javdb.com"],
+  "pages": [],
+  "style": [],
+  "block": [
+    { "id": "rule-d1v98n", "page": "global", "sel": ".app-banner", "what": "App 下载" }
+  ]
+}

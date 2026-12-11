@@ -1,0 +1,12 @@
+{
+  "id": "sehuatang",
+  "name": "98 堂",
+  "hosts": ["sehuatang.net"],
+  "pages": [
+    { "id": "forum", "label": "区页", "match": "^sehuatang\\.net/forum\\.php" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-13i9wo9", "page": "forum", "sel": ".n5_zdtys>ul", "what": "通知" }
+  ]
+}

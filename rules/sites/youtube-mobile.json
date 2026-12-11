@@ -1,0 +1,13 @@
+{
+  "id": "youtube-mobile",
+  "name": "YouTube",
+  "hosts": ["m.youtube.com"],
+  "pages": [
+    { "id": "home", "label": "首页" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-15f80xx", "page": "home", "sel": "ytm-rich-section-renderer", "at": "短视频行", "what": "短视频内容行" },
+    { "id": "rule-ubw9ki", "page": "home", "sel": "ytm-rich-item-renderer:has(ad-slot-renderer)", "at": "广告", "what": "包含广告插槽的内容项" }
+  ]
+}

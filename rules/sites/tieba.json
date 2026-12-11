@@ -1,0 +1,25 @@
+{
+  "id": "tieba",
+  "name": "百度贴吧",
+  "hosts": ["tieba.baidu.com"],
+  "pages": [
+    { "id": "home", "label": "首页", "match": "^tieba\\.baidu\\.com/index/tbwise/feed" },
+    { "id": "thread", "label": "帖子", "match": "^tieba\\.baidu\\.com/p/" }
+  ],
+  "style": [
+    { "id": "rule-1qo8ii5", "page": "home", "sel": ".main-page-wrap", "at": "主区", "what": "宽度拉伸", "css": { "max-width": "none" } },
+    { "id": "rule-wu3o10", "page": "global", "sel": ".nav-bar-v2-fixed", "at": "顶栏", "what": "宽度拉伸", "css": { "max-width": "none" } },
+    { "id": "rule-ko4rtl", "page": "thread", "sel": ".nav-bar-fixed", "at": "顶栏", "what": "宽度限制为 100%", "css": { "max-width": "100%" } },
+    { "id": "rule-1r4cacy", "page": "thread", "sel": ".content", "what": "清除底部内边距", "css": { "padding-bottom": "0" } },
+    { "id": "rule-1dh6r3l", "page": "thread", "sel": ".pb-comment-item", "at": "楼层", "what": "清除内边距", "css": { "padding": "0" } }
+  ],
+  "block": [
+    { "id": "rule-1q3cdia", "page": "home", "sel": ".interaction-bar", "at": "信息流 > 信息", "what": "操作栏" },
+    { "id": "rule-257ru5", "page": "thread", "sel": ".login", "at": "底部", "what": "登录提示" },
+    { "id": "rule-15nwx5a", "page": "thread", "sel": ".icon_tshows", "at": "楼层 > 楼主", "what": "等级" },
+    { "id": "rule-19oqdvy", "page": "thread", "sel": ".level-icon", "at": "楼层", "what": "等级" },
+    { "id": "rule-1kvnysc", "page": "thread", "sel": ".share-comment-agree", "what": "分享、评论和赞同区域" },
+    { "id": "rule-n1t1z6", "page": "thread", "sel": ".desc-info", "at": "楼主 > 信息", "what": "楼主信息" },
+    { "id": "rule-lllg5l", "page": "thread", "sel": ".comment-desc", "at": "楼层 > 信息", "what": "楼层信息" }
+  ]
+}

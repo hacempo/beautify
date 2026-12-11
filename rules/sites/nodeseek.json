@@ -1,0 +1,16 @@
+{
+  "id": "nodeseek",
+  "name": "NodeSeek",
+  "hosts": ["www.nodeseek.com"],
+  "pages": [
+    { "id": "home", "label": "首页" }
+  ],
+  "style": [
+    { "id": "rule-1hrefng", "page": "home", "sel": ".topic-carousel-panel", "at": "帖子流 > 轮播帖子", "what": "轮播帖子高度与普通帖子一致", "css": { "min-height": "auto" } }
+  ],
+  "block": [
+    { "id": "rule-1xxoae5", "page": "home", "sel": ".post-list-item > a", "at": "帖子流 > 帖子 > 头像", "what": "用户头像", "pos": "左侧" },
+    { "id": "rule-y3gnfm", "page": "home", "sel": ".post-info", "at": "帖子流 > 帖子 > 信息", "what": "帖子信息", "pos": "右下" },
+    { "id": "rule-alpalk", "page": "home", "sel": ".topic-carousel-index-wrapper", "at": "帖子流 > 轮播帖子 > 间隔", "what": "轮播间隔", "pos": "下方" }
+  ]
+}

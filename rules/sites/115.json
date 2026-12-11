@@ -1,0 +1,26 @@
+{
+  "id": "115",
+  "name": "115 网盘",
+  "hosts": ["115.com", "115vod.com"],
+  "legacyIds": ["115vod"],
+  "pages": [
+    { "id": "cloud", "label": "网盘", "match": "^(?:[\\w-]+\\.)*115\\.com/" },
+    { "id": "play", "label": "播放", "match": "^(?:[\\w-]+\\.)*115vod\\.com/" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-gsytpl", "page": "cloud", "sel": "#js_bottom_notification", "at": "悬浮", "what": "", "pos": "左侧" },
+    { "id": "rule-130dv9u", "page": "cloud", "sel": ".feature-float", "at": "悬浮", "what": "", "pos": "右侧" },
+    { "id": "rule-1vm2bio", "page": "cloud", "sel": ".promptbar-caution.promptbar-vip-", "at": "云下载", "what": "法律" },
+    { "id": "rule-61cfhx", "page": "cloud", "sel": ".linktask-quota", "at": "云下载", "what": "配额" },
+    { "id": "rule-872np9", "page": "cloud", "sel": ".container-leftside", "what": "左栏" },
+    { "id": "rule-1uk9x4u", "page": "cloud", "sel": "[data-nav=\"photo\"]", "at": "顶栏", "what": "照片" },
+    { "id": "rule-10ylm5w", "page": "cloud", "sel": "[data-nav=\"credentials\"]", "at": "顶栏", "what": "密档和证件" },
+    { "id": "rule-ld524m", "page": "cloud", "sel": "[data-nav=\"note\"]", "at": "顶栏", "what": "记事" },
+    { "id": "rule-x84mjx", "page": "cloud", "sel": ".ceiling-feature", "at": "顶栏", "what": "推广", "pos": "中间" },
+    { "id": "rule-1wb9ho0", "page": "cloud", "sel": ".ceiling-link-temp", "at": "顶栏", "what": "法律" },
+    { "id": "rule-1xu63mf", "page": "play", "sel": ".feature-float", "at": "悬浮", "what": "", "pos": "右下角" },
+    { "id": "rule-kvmrix", "page": "play", "sel": ".vt-handle", "at": "顶部", "what": "App 下载" },
+    { "id": "rule-qog5da", "page": "play", "sel": ".vt-headline > div", "at": "顶部", "what": "法律信息" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "beautify",
+  "namespace": "http://tampermonkey.net/",
+  "description": "独立控制指定网站的页面美化与元素屏蔽",
+  "version": "9.0",
+  "run_at": "document-start",
+  "noframes": true,
+  "grants": [
+    "GM_registerMenuCommand",
+    "GM_getValue",
+    "GM_setValue",
+    "GM_addValueChangeListener",
+    "GM_info"
+  ],
+  "repo": "hacempo/misc",
+  "branch": "master",
+  "output": "dist/beautify.user.js"
+}

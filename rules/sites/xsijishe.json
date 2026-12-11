@@ -1,0 +1,21 @@
+{
+  "id": "xsijishe",
+  "name": "司机社",
+  "hosts": ["xsijishe.com"],
+  "pages": [
+    { "id": "home", "label": "首页", "match": "^xsijishe\\.com/forum\\.php\\?(?:.*&)?mod=guide\\b" },
+    { "id": "post", "label": "帖子", "match": "^xsijishe\\.com/forum\\.php\\?(?:.*&)?mod=viewthread\\b" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-pwuxtm", "page": "global", "sel": ".footer", "what": "页脚" },
+    { "id": "rule-1wtw8sw", "page": "global", "sel": ".xxm-bottom", "what": "" },
+    { "id": "rule-egi2c", "page": "global", "sel": ".xxmgapb", "what": "间隔", "pos": "页脚下方" },
+    { "id": "rule-mhipq5", "page": "post", "sel": ".xxm-reply-meta", "at": "楼层", "what": "发帖时间、点赞、点踩" },
+    { "id": "rule-cnmt3b", "page": "post", "sel": ".xxm-ratelog", "at": "楼层", "what": "评分" },
+    { "id": "rule-19x8hn6", "page": "post", "sel": ".authortitle", "at": "楼层 > 用户栏", "what": "等级" },
+    { "id": "rule-rmfqsm", "page": "post", "sel": ".vtxxmpost", "what": "发布" },
+    { "id": "rule-7ixqeg", "page": "post", "sel": ".jnpar-m-tip", "at": "楼层", "what": "购买" },
+    { "id": "rule-mom80r", "page": "post", "sel": ".mtw", "at": "楼层", "what": "人数" }
+  ]
+}

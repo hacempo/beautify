@@ -1,0 +1,22 @@
+{
+  "id": "123pan",
+  "name": "123 云盘",
+  "hosts": ["yun.123pan.cn", "share.123pan.cn"],
+  "pages": [
+    { "id": "cloud", "label": "网盘", "match": "^yun\\.123pan\\.cn/" },
+    { "id": "share", "label": "分享", "match": "^(?:[\\w-]+\\.)*share\\.123pan\\.cn/" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-1o2h77b", "page": "cloud", "sel": ".notice-box", "at": "底部", "what": "公告", "pos": "右侧" },
+    { "id": "rule-1tkv6gb", "page": "cloud", "sel": ".entry_p0tlq", "at": "底部", "what": "推广", "pos": "右侧" },
+    { "id": "rule-m53ex0", "page": "cloud", "sel": ".mfy-main-layout__head", "at": "顶部", "what": "顶部" },
+    { "id": "rule-jasxyx", "page": "cloud", "sel": "aside", "what": "左栏" },
+    { "id": "rule-1vdd4md", "page": "cloud", "sel": ".withSideMenuLayoutSider_ELJ6a", "at": "主区", "what": "左栏" },
+    { "id": "rule-cku892", "page": "share", "sel": ".web-code-card-adv", "at": "右上方", "what": "广告" },
+    { "id": "rule-110r03w", "page": "share", "sel": ".footer-area", "at": "底部", "what": "页脚" },
+    { "id": "rule-yc7e1s", "page": "share", "sel": ".web-reward-btn", "what": "打赏" },
+    { "id": "rule-1ry6311", "page": "share", "sel": ":has(> * > .client-download-btn)", "what": "客户端下载", "pos": ".client-download-btn 的爷爷元素" },
+    { "id": "rule-9914k4", "page": "share", "sel": "header", "at": "顶部", "what": "顶栏" }
+  ]
+}

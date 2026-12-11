@@ -1,0 +1,12 @@
+{
+  "id": "18comic",
+  "name": "禁漫天堂",
+  "hosts": ["18comic.vip"],
+  "pages": [
+    { "id": "home", "label": "首页" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-1ai0jwz", "page": "home", "sel": ".col-sm-3", "what": "广告栏" }
+  ]
+}

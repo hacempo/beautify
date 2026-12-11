@@ -1,0 +1,122 @@
+/* 外壳 */
+:host{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#202938;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;}
+*{box-sizing:border-box;}
+button,input{font:inherit;}
+.shell{position:relative;width:min(1080px,calc(100vw - 40px));height:min(780px,calc(100vh - 40px));max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:#f4f6fa;border:1px solid #dce2eb;border-radius:16px;overflow:hidden;box-shadow:0 22px 80px rgba(17,29,50,.28);pointer-events:auto;}
+/* 顶栏 */
+.topbar{height:68px;flex:0 0 68px;display:flex;align-items:center;gap:18px;padding:0 24px;background:#fff;border-bottom:1px solid #e4e8ef;box-shadow:0 2px 10px rgba(20,35,60,.04);}
+/* 页面栏（页签）*/
+.pagebar{min-height:54px;flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:0 22px;background:#fff;border-bottom:1px solid #e4e8ef;overflow-x:auto;scrollbar-width:thin;}
+.page-tab{position:relative;flex:0 0 auto;padding:9px 15px;border:0;border-radius:8px;background:transparent;color:#667388;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;}
+.page-tab:hover{background:#f4f6fa;color:#34445d;}
+.page-tab.active{background:#edf3ff;color:#245bb5;}
+.page-tab-count{margin-left:7px;color:#9aa5b5;font-size:11px;font-weight:500;}
+.page-tab.active .page-tab-count{color:#6485bd;}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:#eaf1ff;color:#2864c5;display:grid;place-items:center;font-weight:800;font-size:17px;}
+.top-title{min-width:0;display:flex;flex-direction:column;}
+.eyebrow{font-size:11px;letter-spacing:.08em;color:#8390a3;font-weight:700;}
+.current-name{font-size:17px;font-weight:750;color:#202938;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.top-spacer{flex:1;}
+.save-hint{color:#778397;font-size:12px;white-space:nowrap;}
+.right-panel.site-disabled .group{opacity:.48;}
+.version-label{padding:4px 8px;border:1px solid #e5e9f0;border-radius:7px;color:#647187;font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.close-button{width:36px;height:36px;border:0;border-radius:9px;background:transparent;color:#657287;font-size:25px;line-height:1;cursor:pointer;}
+.close-button:hover{background:#f0f2f6;color:#263247;}
+/* 主体：左栏 + 右侧 */
+.content{min-height:0;flex:1;display:grid;grid-template-columns:236px minmax(0,1fr);}
+.right-panel{min-width:0;min-height:0;display:flex;flex-direction:column;}
+.right-panel .pagebar{flex:0 0 auto;}
+/* 左栏：网站列表 */
+.sidebar{min-height:0;overflow:auto;background:#fff;border-right:1px solid #e4e8ef;padding:24px 14px;}
+.side-heading{padding:0 10px 12px;color:#8994a5;font-size:11px;font-weight:750;letter-spacing:.09em;}
+.site-list{display:flex;flex-direction:column;gap:4px;}
+.side-group{margin-bottom:4px;}
+.side-group-head{width:100%;display:flex;align-items:center;gap:6px;padding:7px 8px;border:0;border-radius:8px;background:transparent;color:#7a879b;font-size:12px;font-weight:800;text-align:left;cursor:pointer;}
+.side-group-head:hover{background:#f5f7fb;}
+.side-group-head.has-active .side-group-name{color:#245bb5;}
+.side-group-caret{display:inline-block;width:11px;font-size:11px;transition:transform .12s;}
+.side-group.collapsed .side-group-caret{transform:rotate(-90deg);}
+.side-group-name{flex:1;min-width:0;}
+.side-group-count{font-weight:700;color:#a3adbd;}
+.side-group-body[hidden]{display:none;}
+.site-row{display:flex;align-items:center;gap:3px;margin:2px 0;}
+.site-button{min-width:0;flex:1;width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 8px;border:0;border-radius:9px;background:transparent;color:#4e5b70;text-align:left;cursor:pointer;}
+.site-row-toggle{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:5px 3px;cursor:pointer;}
+.site-row-toggle .switch{width:30px;height:17px;}
+.site-button:hover{background:#f5f7fb;}
+.site-button.active{background:#edf3ff;color:#245bb5;font-weight:700;}
+.site-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.site-count{font-size:11px;color:#98a2b1;font-variant-numeric:tabular-nums;}
+/* 规则区 */
+.main{min-width:0;min-height:0;overflow:auto;padding:24px clamp(18px,4vw,52px) 50px;}
+.main-inner{max-width:980px;margin:0 auto;}
+.groups{display:grid;grid-template-columns:1fr;gap:18px;}
+/* 可折叠目录树 */
+.path-group{border-bottom:1px solid #f0f2f6;}
+.path-group:last-child{border-bottom:0;}
+.path-summary{display:flex;align-items:center;gap:9px;padding:11px 0;color:#4c5d74;font-size:13px;font-weight:700;cursor:pointer;list-style:none;}
+.path-summary::-webkit-details-marker{display:none;}
+.path-summary::before{content:"›";display:inline-block;color:#8492a7;font-size:18px;line-height:1;transform:rotate(0deg);transition:transform .15s ease;}
+.path-group[open]>.path-summary::before{transform:rotate(90deg);}
+.path-count{margin-left:auto;color:#9aa5b5;font-size:11px;font-weight:500;}
+.path-depth-1>.path-summary{font-size:12px;color:#718097;}
+.path-depth-2>.path-summary{font-size:12px;color:#8793a5;}
+.path-rule-list{padding:0 0 4px 24px;}
+/* 「美化」「屏蔽」分组 */
+.group{background:#fff;border:1px solid #e5e9f0;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px rgba(24,39,65,.035);}
+.group-head{display:flex;align-items:center;gap:14px;padding:17px 20px;border-bottom:1px solid #edf0f4;}
+.group-heading{min-width:0;flex:1;}
+.group-title{font-size:16px;font-weight:750;color:#263247;}
+.group-desc{margin-top:2px;font-size:12px;color:#8a95a5;}
+.master-toggle{display:flex;align-items:center;gap:7px;color:#536176;font-size:12px;white-space:nowrap;cursor:pointer;}
+.switch{width:34px;height:19px;accent-color:#2868cf;cursor:pointer;}
+/* 规则行：标识符 / 描述 + 方位词 / 开关 */
+.rule-list{padding:4px 20px;}
+.rule-row{min-height:54px;display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid #f0f2f6;}
+.rule-row:last-child{border-bottom:0;}
+.rule-info{min-width:0;flex:1;}
+.rule-details{display:grid;gap:5px;}
+.rule-meta-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0;}
+.rule-selector{min-width:0;color:#172235;font-size:13px;font-weight:800;line-height:1.5;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;}
+.rule-detail-line{min-width:0;color:#34445d;font-size:12px;font-weight:500;line-height:1.55;overflow-wrap:anywhere;}
+.rule-position-text{margin-left:auto;color:#7a8698;font-size:11px;line-height:1.45;text-align:right;}
+.pending-badge{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:5px;background:#fff2d6;color:#95600c;font-size:10px;font-weight:700;vertical-align:1px;}
+.scope-badge{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:5px;background:#fde9e7;color:#a33a2f;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:10px;font-weight:700;vertical-align:1px;}
+.scope-only{background:#e6f0ff;color:#245bb5;}
+.scope-all{background:#eef1f5;color:#5d6b80;}
+.rule-status{flex:0 0 auto;align-self:flex-start;margin-top:1px;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap;cursor:default;}
+.tone-ok{background:#e3f5e9;color:#1d7a43;}
+.tone-warn{background:#fff2d6;color:#95600c;}
+.tone-bad{background:#fde9e7;color:#a33a2f;}
+.tone-mute{background:#eef1f5;color:#6b778a;}
+.tone-off{background:#e6e8ec;color:#8a94a4;}
+.probe-bar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 22px;background:#fbfcfe;border-bottom:1px solid #e4e8ef;color:#536176;font-size:12px;}
+.probe-path{color:#172235;font-weight:800;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;}
+.probe-chip{padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;cursor:default;}
+.probe-button{margin-left:auto;padding:4px 11px;border:1px solid #d5dbe6;border-radius:7px;background:#fff;color:#34445d;font-size:12px;cursor:pointer;}
+.probe-button:hover{background:#f4f6fa;}
+.rule-toggle{flex:0 0 auto;width:18px;height:18px;accent-color:#2868cf;cursor:pointer;}
+.empty{padding:22px 0;color:#a0a9b6;font-size:13px;}
+.master-off-style .rule-style,.master-off-block .rule-block{opacity:.45;}
+/* 窄屏 */
+@media(max-width:700px){
+    .shell{width:calc(100vw - 16px);height:calc(100dvh - 24px);border-radius:12px;}
+    .topbar{padding:0 14px;gap:10px;}
+    .pagebar{min-height:48px;padding:0 10px;gap:4px;}
+    .page-tab{padding:8px 11px;font-size:12px;}
+    .save-hint{display:none;}
+    .probe-bar{padding:8px 12px;}
+    .version-label{font-size:10px;padding:3px 6px;}
+    .content{grid-template-columns:116px minmax(0,1fr);}
+    .sidebar{padding:18px 7px;}
+    .site-button{padding:9px 5px;font-size:12px;}
+    .site-row-toggle{padding:5px 1px;}
+    .site-row-toggle .switch{width:27px;height:16px;}
+    .site-count{display:none;}
+    .main{padding:18px 12px 36px;}
+    .group-head{padding:14px 12px;gap:7px;}
+    .rule-list{padding:4px 12px;}
+    .path-rule-list{padding-left:12px;}
+    .path-summary{padding:9px 0;}
+    .master-toggle{gap:3px;font-size:11px;}
+}

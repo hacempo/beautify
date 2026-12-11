@@ -1,0 +1,8 @@
+[
+  { "id": "forum", "name": "论坛", "sites": ["zhihu", "tieba", "nga"] },
+  { "id": "video", "name": "视频", "sites": ["bilibili", "douyin", "youtube-mobile"] },
+  { "id": "drive", "name": "网盘", "sites": ["115", "123pan"] },
+  { "id": "gray", "name": "灰产", "sites": ["x", "v2ex", "linuxdo", "nodeseek"] },
+  { "id": "aggregate", "name": "聚合", "sites": ["javdb", "18comic"] },
+  { "id": "bbs", "name": "论坛", "sites": ["sehuatang", "southplus", "laowang", "xsijishe"] }
+]

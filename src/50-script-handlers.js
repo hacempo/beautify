@@ -1,0 +1,247 @@
+// script handlers: rules pure CSS cannot express. A handler is a factory returning { update(flags) },
+// flags = { [ruleId]: boolean }. Register it in SCRIPT_HANDLERS; build.py checks data against these names.
+
+// Zhihu: bind the fixed header's width to <body>'s real width (100vw includes the scrollbar and overflows).
+// The matching css rule uses var(--beautify-content-width).
+function createZhihuHeaderWidth() {
+    const RULE_ID = 'zhihu-header-width';
+    const WIDTH_VAR = '--beautify-content-width';
+    let resizeObserver = null;
+    let bodyWatcher = null;
+
+    const updateWidth = () => {
+        if (!document.body) return;
+        const width = document.body.getBoundingClientRect().width;
+        if (width > 0) document.documentElement.style.setProperty(WIDTH_VAR, width + 'px');
+    };
+
+    const attach = () => {
+        if (!document.body) return false;
+        if (!resizeObserver) {
+            resizeObserver = new ResizeObserver(updateWidth);
+            resizeObserver.observe(document.body);
+        }
+        updateWidth();
+        return true;
+    };
+
+    const start = () => {
+        if (attach() || bodyWatcher) return;
+        // document-start 时 body 还没生成：等它出现再挂载
+        bodyWatcher = new MutationObserver(() => {
+            if (!attach()) return;
+            bodyWatcher.disconnect();
+            bodyWatcher = null;
+        });
+        bodyWatcher.observe(document.documentElement, { childList: true });
+    };
+
+    const stop = () => {
+        if (resizeObserver) { resizeObserver.disconnect(); resizeObserver = null; }
+        if (bodyWatcher) { bodyWatcher.disconnect(); bodyWatcher = null; }
+        document.documentElement.style.removeProperty(WIDTH_VAR);
+    };
+
+    return { update: flags => (flags[RULE_ID] ? start() : stop()) };
+}
+
+/*
+ * Bilibili 评论区（Shadow DOM，普通 CSS 无法穿透，只能用 JS 处理）
+ *
+ * #commentapp > bili-comments 的 shadowRoot
+ *   ├─ #contents
+ *   ├─ #feed > bili-comment-thread-renderer
+ *   └─ #header > bili-comments-header-renderer 的 shadowRoot
+ *        └─ #navbar、#commentbox、悬浮输入框
+ *
+ * 评论是懒加载、层层嵌套的自定义元素，所以用 MutationObserver 持续监听
+ * 各层 shadowRoot，变化后在微任务里统一重新套用规则。
+ */
+function createBilibiliComments() {
+    const RULE = {
+        padding: 'bili-comment-content-padding',
+        navbar: 'bili-comment-navbar-margin',
+        goods: 'bili-goods-comments',
+        footers: 'bili-comment-footers',
+        input: 'bili-comment-input',
+        floatingInput: 'bili-floating-comment-input',
+    };
+    const SHADOW_COMPONENTS = new Set([
+        'bili-comments',
+        'bili-comment-thread-renderer',
+        'bili-comment-renderer',
+        'bili-comment-replies-renderer',
+        'bili-comment-reply-renderer',
+        'bili-comments-header-renderer',
+    ]);
+
+    let flags = {};
+    let installed = false;
+    let applyScheduled = false;
+    const rootObservers = new Map();    // shadowRoot → MutationObserver
+    const pendingHosts = new Set();     // 已出现但 shadowRoot 还没挂上的组件
+    const originalStyles = new WeakMap();
+
+    /** 设置内联样式并记住原值；value 为 null 时还原。 */
+    const setManagedStyle = (element, property, value) => {
+        if (!element) return;
+        let saved = originalStyles.get(element);
+
+        if (value === null) {
+            if (!saved?.has(property)) return;
+            const original = saved.get(property);
+            if (original.value) element.style.setProperty(property, original.value, original.priority);
+            else element.style.removeProperty(property);
+            saved.delete(property);
+            if (!saved.size) originalStyles.delete(element);
+            return;
+        }
+
+        if (!saved) {
+            saved = new Map();
+            originalStyles.set(element, saved);
+        }
+        if (!saved.has(property)) {
+            saved.set(property, {
+                value: element.style.getPropertyValue(property),
+                priority: element.style.getPropertyPriority(property),
+            });
+        }
+        if (
+            element.style.getPropertyValue(property) !== value ||
+            element.style.getPropertyPriority(property) !== 'important'
+        ) {
+            element.style.setProperty(property, value, 'important');
+        }
+    };
+
+    const scheduleApply = () => {
+        if (applyScheduled) return;
+        applyScheduled = true;
+        queueMicrotask(() => {
+            applyScheduled = false;
+            applyRules();
+        });
+    };
+
+    const observeRoot = (shadowRoot, isHeader = false) => {
+        if (rootObservers.has(shadowRoot)) return;
+        const observer = new MutationObserver(scheduleApply);
+        observer.observe(shadowRoot, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: isHeader
+                ? ['class', 'style', 'hidden', 'aria-hidden']
+                : ['data-type'],
+        });
+        rootObservers.set(shadowRoot, observer);
+    };
+
+    /** 遍历一条评论（含嵌套 shadowRoot）：隐藏操作栏，并标记商品评论。 */
+    const scanThread = thread => {
+        let hasGoods = false;
+        const walk = node => {
+            if (node.nodeType === Node.ELEMENT_NODE) {
+                if (flags[RULE.goods] && node.matches('[data-type="goods"]')) hasGoods = true;
+
+                const tag = node.localName;
+                const shadowRoot = node.shadowRoot;
+                if (shadowRoot) {
+                    observeRoot(shadowRoot);
+                    if (tag === 'bili-comment-renderer' || tag === 'bili-comment-reply-renderer') {
+                        setManagedStyle(
+                            shadowRoot.querySelector('#footer'),
+                            'display',
+                            flags[RULE.footers] ? 'none' : null
+                        );
+                    }
+                    walk(shadowRoot);
+                } else if (SHADOW_COMPONENTS.has(tag)) {
+                    pendingHosts.add(node);
+                }
+            }
+            for (const child of node.children || []) walk(child);
+        };
+        walk(thread);
+        setManagedStyle(thread, 'display', flags[RULE.goods] && hasGoods ? 'none' : null);
+    };
+
+    const applyRules = () => {
+        const commentsHost = document.querySelector('#commentapp > bili-comments');
+        const root = commentsHost && commentsHost.shadowRoot;
+        if (!root) {
+            if (commentsHost) pendingHosts.add(commentsHost);
+            return;
+        }
+
+        observeRoot(root);
+        setManagedStyle(root.querySelector('#contents'), 'padding-top', flags[RULE.padding] ? '0px' : null);
+        root.querySelectorAll('#feed > bili-comment-thread-renderer').forEach(scanThread);
+
+        const headerHost = root.querySelector('#header > bili-comments-header-renderer');
+        const headerRoot = headerHost && headerHost.shadowRoot;
+        if (headerHost && !headerRoot) {
+            pendingHosts.add(headerHost);
+            return;
+        }
+        if (headerRoot) {
+            observeRoot(headerRoot, true);
+            setManagedStyle(headerRoot.querySelector('#navbar'), 'margin-bottom', flags[RULE.navbar] ? '0px' : null);
+            setManagedStyle(headerRoot.querySelector('#commentbox'), 'display', flags[RULE.input] ? 'none' : null);
+            setManagedStyle(
+                headerRoot.querySelector('.bili-comments-bottom-fixed-wrapper'),
+                'display',
+                flags[RULE.floatingInput] ? 'none' : null
+            );
+        }
+    };
+
+    /** 首次启用时安装全部监听（只做一次）。 */
+    const install = () => {
+        const documentObserver = new MutationObserver(scheduleApply);
+        documentObserver.observe(document, { childList: true, subtree: true });
+        applyRules();
+
+        // 组件刚创建时 shadowRoot 还没挂上，定时（仅页面可见时）补挂观察器
+        const pendingTimer = window.setInterval(() => {
+            if (document.visibilityState !== 'visible') return;
+            let found = false;
+            for (const pending of pendingHosts) {
+                if (!pending.isConnected) pendingHosts.delete(pending);
+                else if (pending.shadowRoot) {
+                    pendingHosts.delete(pending);
+                    observeRoot(pending.shadowRoot, pending.localName === 'bili-comments-header-renderer');
+                    found = true;
+                }
+            }
+            if (found) scheduleApply();
+        }, 1000);
+
+        window.addEventListener('pagehide', () => {
+            window.clearInterval(pendingTimer);
+            documentObserver.disconnect();
+            rootObservers.forEach(observer => observer.disconnect());
+            rootObservers.clear();
+            pendingHosts.clear();
+        }, { once: true });
+
+        for (const name of SHADOW_COMPONENTS) {
+            window.customElements.whenDefined(name).then(scheduleApply);
+        }
+    };
+
+    return {
+        update(nextFlags) {
+            flags = nextFlags;
+            if (installed) return scheduleApply();
+            installed = true;
+            install();
+        },
+    };
+}
+
+const SCRIPT_HANDLERS = {
+    'zhihu-header-width': createZhihuHeaderWidth,
+    'bilibili-comments': createBilibiliComments,
+};

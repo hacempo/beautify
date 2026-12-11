@@ -1,0 +1,14 @@
+{
+  "id": "laowang",
+  "name": "老王论坛",
+  "hosts": ["laowang.vip"],
+  "pages": [
+    { "id": "post", "label": "帖子页", "match": "^laowang\\.vip/forum\\.php" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-z2t8rm", "page": "global", "sel": "#close", "what": "App 下载提示" },
+    { "id": "rule-1m5q2af", "page": "post", "sel": ".anti-scam-warning", "at": "楼层", "what": "防诈骗警告" },
+    { "id": "rule-1uxb6og", "page": "post", "sel": ".top_lev", "at": "楼层", "what": "用户等级" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "linuxdo",
+  "name": "Linux.do",
+  "hosts": ["linux.do"],
+  "pages": [
+    { "id": "home", "label": "首页" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-pbwo52", "page": "home", "sel": "#main-container", "what": "社区准则" },
+    { "id": "rule-1a7cguz", "page": "home", "sel": "#banner", "what": "警告" },
+    { "id": "rule-1lup2ec", "page": "home", "sel": ".posters", "at": "表格 > 第二列", "what": "第二列" },
+    { "id": "rule-16f3spu", "page": "home", "sel": ".num", "at": "表格 > 第三、四、五列", "what": "第三、四、五列" },
+    { "id": "rule-s7zjlr", "page": "home", "sel": ".link-bottom-line", "at": "表格 > 行 > 信息", "what": "帖子信息" }
+  ]
+}

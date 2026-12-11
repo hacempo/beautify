@@ -1,0 +1,22 @@
+{
+  "id": "nga",
+  "name": "NGA 玩家社区",
+  "hosts": ["ngabbs.com"],
+  "pages": [
+    { "id": "home", "label": "首页", "match": "^ngabbs\\.com/thread\\.php" },
+    { "id": "detail", "label": "帖子", "match": "^ngabbs\\.com/read\\.php" }
+  ],
+  "style": [],
+  "block": [
+    { "id": "rule-1yrd282", "page": "global", "sel": "#mainmenu", "at": "顶部", "what": "主菜单" },
+    { "id": "rule-12myypv", "page": "global", "sel": "#m_nav", "at": "顶部", "what": "导航栏" },
+    { "id": "rule-1h44fq5", "page": "global", "sel": "#m_pbtntop", "at": "顶部", "what": "翻页栏" },
+    { "id": "rule-17kdjsh", "page": "global", "sel": "#fast_post_c", "at": "底部", "what": "发帖" },
+    { "id": "rule-n5i5fy", "page": "global", "sel": "#b_nav", "at": "底部", "what": "导航栏" },
+    { "id": "rule-1qmeqrf", "page": "global", "sel": "#footer", "at": "底部", "what": "页脚" },
+    { "id": "rule-19iiiqc", "page": "global", "sel": ".posterInfoLine", "what": "发帖人、发帖时间及最后回复信息" },
+    { "id": "rule-1qv169l", "page": "home", "sel": "#toptopics", "what": "公告、热门话题" },
+    { "id": "rule-ub7vqn", "page": "detail", "sel": ".c1", "at": "楼层 > 信息列", "what": "信息列" },
+    { "id": "rule-p6vznv", "page": "detail", "sel": ".cell", "what": "单元格" }
+  ]
+}

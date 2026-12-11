@@ -1,0 +1,50 @@
+name: build
+
+# Rebuild dist/beautify.user.js whenever rules, source, meta or build.py change, then commit it back.
+# The bot's commit message carries [skip ci] and only touches dist/, which is not in `paths`,
+# so it cannot trigger another run.
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - "**/rules/**"
+      - "**/src/**"
+      - "**/meta.json"
+      - "**/build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Folder that contains build.py, relative to the repository root.
+  # "." when this project is the repository root; e.g. "beautify" when it lives in a sub-folder.
+  PROJECT_DIR: "."
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the patch number of @version is the number of commits touching the sources
+
+      - name: Validate and build
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: python3 build.py
+
+      - name: Commit dist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- "${PROJECT_DIR}/dist"
+          if git diff --cached --quiet; then
+            echo "dist is already up to date"
+            exit 0
+          fi
+          git commit -m "build: update dist [skip ci]"
+          git push
