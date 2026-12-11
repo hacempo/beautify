@@ -6,7 +6,7 @@
   "style": [
     { "id": "rule-6m0x7k", "page": "global", "sel": "div:has(main)[class]", "at": "主区", "what": "页面容器去掉 1024 / 1280 的宽度上限", "css": { "max-width": "none" } },
     { "id": "rule-1hty4pb", "page": "global", "sel": "div.grid.grow", "at": "主区", "what": "让 main 吃满父容器", "css": { "--x-main-column-width": "100%" } },
-    { "id": "rule-1jgvzk9", "page": "global", "sel": "main", "at": "主区", "what": "让正文吃满 main", "css": { "--x-timeline-max-width": "100%" } }
+    { "id": "rule-1jgvzk9", "page": "global", "sel": "main", "at": "主区", "what": "让正文吃满 main", "css": { "--x-timeline-max-width": "100%" } },
     { "id": "x-hide-ad-posts", "page": "global", "script": "x-hide-ad-posts", "title": "隐藏广告推文", "sel": "li[data-index]", "at": "时间线", "what": "隐藏文本标注为“来自……的广告”的推文" }
   ],
   "block": [
