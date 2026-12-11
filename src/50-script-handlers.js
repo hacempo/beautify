@@ -241,7 +241,85 @@ function createBilibiliComments() {
     };
 }
 
+
+/*
+ * X：隐藏时间线中标注为广告的推文。
+ * 监听动态加载和文本变化；规则关闭时恢复元素原本的 display 样式。
+ */
+function createXHideAdPosts() {
+    const RULE_ID = 'x-hide-ad-posts';
+    const AD_TEXT = /来自[^]*的广告/;
+    let observer = null;
+    let enabled = false;
+    const originalStyles = new Map();
+
+    const restore = li => {
+        const original = originalStyles.get(li);
+        if (!original) return;
+        if (original.value) li.style.setProperty('display', original.value, original.priority);
+        else li.style.removeProperty('display');
+        originalStyles.delete(li);
+    };
+
+    const scan = () => {
+        if (!enabled) return;
+        document.querySelectorAll('li[data-index]').forEach(li => {
+            if (AD_TEXT.test(li.innerText || '')) {
+                if (!originalStyles.has(li)) {
+                    originalStyles.set(li, {
+                        value: li.style.getPropertyValue('display'),
+                        priority: li.style.getPropertyPriority('display'),
+                    });
+                }
+                li.style.setProperty('display', 'none', 'important');
+            } else {
+                restore(li);
+            }
+        });
+
+        // 清理已从页面移除的节点，避免长期 SPA 会话中持有无用引用。
+        for (const [li] of originalStyles) {
+            if (!li.isConnected) originalStyles.delete(li);
+        }
+    };
+
+    const start = () => {
+        if (observer) return;
+        scan();
+        observer = new MutationObserver(scan);
+        const root = document.documentElement;
+        if (root) observer.observe(root, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+        });
+    };
+
+    const stop = () => {
+        if (observer) {
+            observer.disconnect();
+            observer = null;
+        }
+        for (const [li, original] of originalStyles) {
+            if (original.value) li.style.setProperty('display', original.value, original.priority);
+            else li.style.removeProperty('display');
+        }
+        originalStyles.clear();
+    };
+
+    return {
+        update(flags) {
+            const nextEnabled = Boolean(flags[RULE_ID]);
+            if (nextEnabled === enabled) return;
+            enabled = nextEnabled;
+            if (enabled) start();
+            else stop();
+        },
+    };
+}
+
 const SCRIPT_HANDLERS = {
+    'x-hide-ad-posts': createXHideAdPosts,
     'zhihu-header-width': createZhihuHeaderWidth,
     'bilibili-comments': createBilibiliComments,
 };
