@@ -413,7 +413,116 @@ function createZhihuUnwrapHighlightWrap() {
     };
 }
 
-const SCRIPT_HANDLERS = {
+
+/*
+ * Zhihu: remove the icon and unwrap the entity-word anchor and its surrounding span.
+ * Markers preserve exact insertion points so disabling the rule can restore the original DOM.
+ */
+function createZhihuUnwrapEntityWord() {
+    const RULE_ID = 'zhihu-unwrap-entity-word';
+    let enabled = false;
+    let observer = null;
+    let rootWatcher = null;
+    let scheduled = false;
+    const operations = [];
+
+    const removeNode = node => {
+        const parent = node.parentNode;
+        if (!parent) return;
+        const marker = document.createComment('beautify:entity-word-removed');
+        parent.insertBefore(marker, node);
+        parent.removeChild(node);
+        operations.push({ type: 'removed', node, marker });
+    };
+
+    const unwrapNode = node => {
+        const parent = node.parentNode;
+        if (!parent) return;
+        const marker = document.createComment('beautify:entity-word-unwrapped');
+        const children = Array.from(node.childNodes);
+        parent.insertBefore(marker, node);
+        for (const child of children) parent.insertBefore(child, node);
+        parent.removeChild(node);
+        operations.push({ type: 'unwrapped', node, marker, children });
+    };
+
+    const scan = () => {
+        if (!enabled || !document.documentElement) return;
+        document.querySelectorAll('a.RichContent-EntityWord').forEach(anchor => {
+            if (!anchor.isConnected) return;
+            anchor.querySelectorAll('svg').forEach(removeNode);
+            const wrapper = anchor.parentElement?.matches('span') ? anchor.parentElement : null;
+            unwrapNode(anchor);
+            if (wrapper?.isConnected) unwrapNode(wrapper);
+        });
+    };
+
+    const scheduleScan = () => {
+        if (!enabled || scheduled) return;
+        scheduled = true;
+        queueMicrotask(() => {
+            scheduled = false;
+            scan();
+        });
+    };
+
+    const start = () => {
+        if (observer) return;
+        const root = document.documentElement;
+        if (!root) {
+            if (!rootWatcher) {
+                rootWatcher = new MutationObserver(() => {
+                    if (!document.documentElement) return;
+                    rootWatcher.disconnect();
+                    rootWatcher = null;
+                    start();
+                });
+                rootWatcher.observe(document, { childList: true });
+            }
+            return;
+        }
+        observer = new MutationObserver(scheduleScan);
+        observer.observe(root, { childList: true, subtree: true });
+        scan();
+    };
+
+    const stop = () => {
+        if (rootWatcher) {
+            rootWatcher.disconnect();
+            rootWatcher = null;
+        }
+        if (observer) {
+            observer.disconnect();
+            observer = null;
+        }
+        for (let i = operations.length - 1; i >= 0; i--) {
+            const op = operations[i];
+            const parent = op.marker.parentNode;
+            if (!parent) continue;
+            if (op.type === 'unwrapped') {
+                for (const child of op.children) {
+                    if (child.parentNode) op.node.appendChild(child);
+                }
+                parent.replaceChild(op.node, op.marker);
+            } else {
+                parent.replaceChild(op.node, op.marker);
+            }
+        }
+        operations.length = 0;
+    };
+
+    return {
+        update(flags) {
+            const nextEnabled = Boolean(flags[RULE_ID]);
+            if (nextEnabled === enabled) return;
+            enabled = nextEnabled;
+            if (enabled) start();
+            else stop();
+        },
+    };
+}
+
+const SCRIPT_HANDLERS = {\n    'zhihu-unwrap-entity-word': createZhihuUnwrapEntityWord,
     'zhihu-unwrap-highlight-wrap': createZhihuUnwrapHighlightWrap,
     'x-hide-ad-posts': createXHideAdPosts,
     'zhihu-header-width': createZhihuHeaderWidth,
