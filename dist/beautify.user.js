@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         beautify
 // @namespace    http://tampermonkey.net/
-// @version      9.0.17
+// @version      9.0.18
 // @description  独立控制指定网站的页面美化与元素屏蔽
 // @match        *://www.zhihu.com/*
 // @match        *://*.www.zhihu.com/*
@@ -45,8 +45,8 @@
 // @match        *://*.laowang.vip/*
 // @match        *://xsijishe.com/*
 // @match        *://*.xsijishe.com/*
-// @updateURL    https://raw.githubusercontent.com/hacempo/misc/master/dist/beautify.user.js?v=9.0.17
-// @downloadURL  https://raw.githubusercontent.com/hacempo/misc/master/dist/beautify.user.js?v=9.0.17
+// @updateURL    https://raw.githubusercontent.com/hacempo/beautify/master/dist/beautify.user.js?v=9.0.18
+// @downloadURL  https://raw.githubusercontent.com/hacempo/beautify/master/dist/beautify.user.js?v=9.0.18
 // @run-at       document-start
 // @noframes
 // @grant        GM_registerMenuCommand
