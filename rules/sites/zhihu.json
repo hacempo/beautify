@@ -414,7 +414,7 @@
       "id": "rule-1d278uk",
       "page": "global",
       "sel": ".ContentItem-actions",
-      "at": "信息流 > 信息",
+      "at": "信息流 > 信息 > 操作栏",
       "what": "让回答底部操作栏与卡片内容边缘对齐。",
       "css": {
         "margin-left": "-16px",
@@ -579,7 +579,7 @@
       "id": "rule-1mlqvux",
       "page": "global",
       "sel": ".css-bkewaf",
-      "at": "主要内容",
+      "at": "/",
       "what": "右侧栏",
       "hosts": [
         "www.zhihu.com"
@@ -751,14 +751,14 @@
       "id": "rule-g2om9q",
       "page": "global",
       "sel": ".Reward",
-      "at": "底部",
+      "at": "信息流 > 信息 > 底部",
       "what": "赞赏入口"
     },
     {
       "id": "rule-1l51lim",
       "page": "global",
       "sel": ".Post-Sub",
-      "at": "文章 > 底部",
+      "at": "信息流 > 信息 > 底部",
       "what": "推荐阅读"
     },
     {
@@ -841,6 +841,16 @@
       "id": "zhihu-floating-comment-panel",
       "page": "global",
       "sel": ".css-1b13vaa",
+      "at": "信息流 > 信息 > 评论区",
+      "what": "悬浮评论框",
+      "hosts": [
+        "www.zhihu.com"
+      ]
+    },
+    {
+      "id": "zhihu-floating-comment-panel-alt",
+      "page": "global",
+      "sel": ".css-kt4t4n",
       "at": "信息流 > 信息 > 评论区",
       "what": "悬浮评论框",
       "hosts": [
