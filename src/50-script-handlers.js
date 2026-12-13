@@ -522,7 +522,8 @@ function createZhihuUnwrapEntityWord() {
     };
 }
 
-const SCRIPT_HANDLERS = {\n    'zhihu-unwrap-entity-word': createZhihuUnwrapEntityWord,
+const SCRIPT_HANDLERS = {
+    'zhihu-unwrap-entity-word': createZhihuUnwrapEntityWord,
     'zhihu-unwrap-highlight-wrap': createZhihuUnwrapHighlightWrap,
     'x-hide-ad-posts': createXHideAdPosts,
     'zhihu-header-width': createZhihuHeaderWidth,
