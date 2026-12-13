@@ -572,6 +572,24 @@
       "css": {
         "flex": "1"
       }
+    },
+    {
+      "id": "zhihu-unwrap-highlight-wrap",
+      "page": "global",
+      "sel": ".highlight-wrap",
+      "at": "信息流 > 信息",
+      "script": "zhihu-unwrap-highlight-wrap",
+      "title": "解除 span 包裹",
+      "what": "移除 span.highlight-wrap 外层节点，保留内部内容"
+    },
+    {
+      "id": "zhihu-unwrap-entity-word",
+      "page": "global",
+      "sel": ".RichContent-EntityWord",
+      "at": "信息流 > 信息",
+      "script": "zhihu-unwrap-entity-word",
+      "title": "解除实体词链接包裹",
+      "what": "删除 SVG 图标并解除 a、外层 span 包裹，保留文字"
     }
   ],
   "block": [
@@ -859,15 +877,6 @@
       "sel": "#Popover1-toggle",
       "at": "顶栏 > 右边",
       "what": "搜索热词"
-    },
-    {
-      "id": "zhihu-unwrap-highlight-wrap",
-      "page": "global",
-      "sel": ".highlight-wrap",
-      "at": "信息流 > 信息",
-      "script": "zhihu-unwrap-highlight-wrap",
-      "title": "解除 span 包裹",
-      "what": "移除 span.highlight-wrap 外层节点，保留内部内容"
     }
   ]
 }
