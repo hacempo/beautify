@@ -579,7 +579,6 @@
       "id": "rule-1mlqvux",
       "page": "global",
       "sel": ".css-bkewaf",
-      "at": "/",
       "what": "右侧栏",
       "hosts": [
         "www.zhihu.com"
