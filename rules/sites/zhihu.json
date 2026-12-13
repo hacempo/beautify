@@ -589,7 +589,7 @@
       "id": "rule-1fdgis4",
       "page": "global",
       "sel": ".css-18opwoy",
-      "at": "信息流 > 信息 > 评论区 > 评论",
+      "at": "信息流 > 信息 > 评论区",
       "what": "评论中的回复和点赞区域",
       "hosts": [
         "www.zhihu.com"
@@ -808,13 +808,6 @@
       "sel": ".css-a3pqj1",
       "at": "评论页",
       "what": "评论框"
-    },
-    {
-      "id": "rule-1nryx3m",
-      "page": "question",
-      "sel": ".css-kt4t4n",
-      "at": "信息流 > 信息 > 评论区",
-      "what": "悬浮评论框"
     },
     {
       "id": "rule-ahyb7p",
