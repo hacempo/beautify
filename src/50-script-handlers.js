@@ -318,7 +318,103 @@ function createXHideAdPosts() {
     };
 }
 
+
+/*
+ * Zhihu: remove span.highlight-wrap wrappers while preserving their child nodes.
+ * A comment marker keeps the original insertion point so disabling the rule can restore the spans.
+ */
+function createZhihuUnwrapHighlightWrap() {
+    const RULE_ID = 'zhihu-unwrap-highlight-wrap';
+    let enabled = false;
+    let observer = null;
+    let rootWatcher = null;
+    let scanScheduled = false;
+    const records = [];
+
+    const unwrap = element => {
+        const parent = element.parentNode;
+        if (!parent) return;
+
+        const marker = document.createComment('beautify:highlight-wrap');
+        const children = Array.from(element.childNodes);
+        parent.insertBefore(marker, element);
+        for (const child of children) parent.insertBefore(child, element);
+        parent.removeChild(element);
+
+        records.push({ element, marker, children });
+    };
+
+    const scan = () => {
+        if (!enabled || !document.documentElement) return;
+        document.querySelectorAll('span.highlight-wrap').forEach(unwrap);
+    };
+
+    const scheduleScan = () => {
+        if (!enabled || scanScheduled) return;
+        scanScheduled = true;
+        queueMicrotask(() => {
+            scanScheduled = false;
+            scan();
+        });
+    };
+
+    const start = () => {
+        if (observer) return;
+        const root = document.documentElement;
+        if (!root) {
+            if (!rootWatcher) {
+                rootWatcher = new MutationObserver(() => {
+                    if (!document.documentElement) return;
+                    rootWatcher.disconnect();
+                    rootWatcher = null;
+                    start();
+                });
+                rootWatcher.observe(document, { childList: true });
+            }
+            return;
+        }
+
+        observer = new MutationObserver(scheduleScan);
+        observer.observe(root, { childList: true, subtree: true });
+        scan();
+    };
+
+    const stop = () => {
+        if (rootWatcher) {
+            rootWatcher.disconnect();
+            rootWatcher = null;
+        }
+        if (observer) {
+            observer.disconnect();
+            observer = null;
+        }
+
+        // Restore inner wrappers first, so nested .highlight-wrap spans retain their structure.
+        for (let i = records.length - 1; i >= 0; i--) {
+            const { element, marker, children } = records[i];
+            const parent = marker.parentNode;
+            if (!parent) continue;
+            for (const child of children) {
+                if (child.parentNode) element.appendChild(child);
+            }
+            parent.replaceChild(element, marker);
+        }
+        records.length = 0;
+    };
+
+    return {
+        update(flags) {
+            const nextEnabled = Boolean(flags[RULE_ID]);
+            if (nextEnabled === enabled) return;
+            enabled = nextEnabled;
+            if (enabled) start();
+            else stop();
+        },
+    };
+}
+
 const SCRIPT_HANDLERS = {
+    'zhihu-unwrap-highlight-wrap': createZhihuUnwrapHighlightWrap,
     'x-hide-ad-posts': createXHideAdPosts,
     'zhihu-header-width': createZhihuHeaderWidth,
     'bilibili-comments': createBilibiliComments,
