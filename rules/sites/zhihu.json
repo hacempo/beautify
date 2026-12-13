@@ -785,60 +785,35 @@
       "id": "rule-191b2go",
       "page": "global",
       "sel": ".FollowButton",
-      "what": "关注按钮",
-      "scope": {
-        "only": [
-          "question"
-        ]
-      }
+      "what": "关注按钮"
     },
     {
       "id": "rule-wr8vor",
       "page": "global",
       "sel": ".css-140jo2",
       "at": "信息流 > 信息 > 评论区",
-      "what": "评论发布时间和地点",
-      "scope": {
-        "only": [
-          "question"
-        ]
-      }
+      "what": "评论发布时间和地点"
     },
     {
       "id": "rule-1ah12k5",
       "page": "global",
       "sel": ".css-dvccr2",
       "at": "信息流 > 信息 > 顶部",
-      "what": "文章赞同人数",
-      "scope": {
-        "only": [
-          "question"
-        ]
-      }
+      "what": "文章赞同人数"
     },
     {
       "id": "rule-1g2xkcf",
       "page": "global",
       "sel": ".css-a3pqj1",
       "at": "信息流 > 信息 > 评论区",
-      "what": "评论框",
-      "scope": {
-        "only": [
-          "question"
-        ]
-      }
+      "what": "评论框"
     },
     {
       "id": "rule-ahyb7p",
       "page": "global",
       "sel": ".css-jghqwm",
       "at": "信息流 > 信息 > 底部",
-      "what": "继续追问",
-      "scope": {
-        "only": [
-          "question"
-        ]
-      }
+      "what": "继续追问"
     },
     {
       "id": "rule-1vma5ob",
