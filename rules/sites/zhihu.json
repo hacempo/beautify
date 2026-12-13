@@ -771,14 +771,12 @@
       "id": "rule-8to4s6",
       "page": "question",
       "sel": ".QuestionHeader-side",
-      "at": "悬浮顶栏",
       "what": "问题栏右侧区域"
     },
     {
       "id": "rule-13lxy1a",
       "page": "question",
       "sel": ".QuestionHeader-footer",
-      "at": "顶部问题栏",
       "what": "问题栏底部操作区"
     },
     {
@@ -848,6 +846,28 @@
       "hosts": [
         "www.zhihu.com"
       ]
+    },
+    {
+      "id": "zhihu-question-header-tags",
+      "page": "question",
+      "sel": ".QuestionHeader-tags",
+      "what": "tag"
+    },
+    {
+      "id": "zhihu-search-hot-words",
+      "page": "global",
+      "sel": "#Popover1-toggle",
+      "at": "顶栏 > 右边",
+      "what": "搜索热词"
+    },
+    {
+      "id": "zhihu-unwrap-highlight-wrap",
+      "page": "global",
+      "sel": ".highlight-wrap",
+      "at": "信息流 > 信息",
+      "script": "zhihu-unwrap-highlight-wrap",
+      "title": "解除 span 包裹",
+      "what": "移除 span.highlight-wrap 外层节点，保留内部内容"
     }
   ]
 }
