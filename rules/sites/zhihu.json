@@ -608,7 +608,7 @@
       "id": "rule-1q27jml",
       "page": "global",
       "sel": "[aria-label=\"知乎\"]",
-      "at": "顶栏",
+      "at": "顶栏 > 左边",
       "what": "知乎 Logo",
       "hosts": [
         "www.zhihu.com"
@@ -618,7 +618,7 @@
       "id": "rule-e691bx",
       "page": "global",
       "sel": "[href=\"https://www.zhihu.com/column-square\"]",
-      "at": "顶栏",
+      "at": "顶栏 > 左边",
       "what": "专栏入口",
       "hosts": [
         "www.zhihu.com"
@@ -628,7 +628,7 @@
       "id": "rule-1r9cnkz",
       "page": "global",
       "sel": "[href=\"https://www.zhihu.com/ring-feeds\"]",
-      "at": "顶栏",
+      "at": "顶栏 > 左边",
       "what": "圈子入口",
       "hosts": [
         "www.zhihu.com"
@@ -648,7 +648,7 @@
       "id": "rule-1szebm6",
       "page": "global",
       "sel": "[href=\"https://www.zhihu.com/project-square\"]",
-      "at": "顶栏",
+      "at": "顶栏 > 右边",
       "what": "AI Works 入口",
       "hosts": [
         "www.zhihu.com"
@@ -658,7 +658,7 @@
       "id": "rule-ak9red",
       "page": "global",
       "sel": "[href=\"https://www.zhihu.com/fiore/h5/vip-web\"]",
-      "at": "顶栏",
+      "at": "顶栏 > 右边",
       "what": "故事入口",
       "hosts": [
         "www.zhihu.com"
@@ -668,7 +668,7 @@
       "id": "rule-o2ty4m",
       "page": "global",
       "sel": "[href=\"https://zhida.zhihu.com/\"]",
-      "at": "顶栏",
+      "at": "顶栏 > 右边",
       "what": "直答入口",
       "hosts": [
         "www.zhihu.com"
@@ -678,7 +678,7 @@
       "id": "rule-1rhd5wr",
       "page": "global",
       "sel": ".SearchBar-askContainer",
-      "at": "顶栏",
+      "at": "顶栏 > 右边",
       "what": "发布入口",
       "hosts": [
         "www.zhihu.com"
@@ -688,7 +688,7 @@
       "id": "rule-rnd2bm",
       "page": "global",
       "sel": ".css-1vbrp2j",
-      "at": "顶栏",
+      "at": "顶栏 > 右边",
       "what": "消息和私信入口",
       "hosts": [
         "www.zhihu.com"
@@ -698,7 +698,7 @@
       "id": "rule-twwzao",
       "page": "global",
       "sel": ".css-ruapjk",
-      "at": "顶栏",
+      "at": "顶栏 > 右边",
       "what": "头像入口",
       "hosts": [
         "www.zhihu.com"
@@ -783,37 +783,62 @@
     },
     {
       "id": "rule-191b2go",
-      "page": "question",
+      "page": "global",
       "sel": ".FollowButton",
-      "what": "关注按钮"
+      "what": "关注按钮",
+      "scope": {
+        "only": [
+          "question"
+        ]
+      }
     },
     {
       "id": "rule-wr8vor",
-      "page": "question",
+      "page": "global",
       "sel": ".css-140jo2",
       "at": "信息流 > 信息 > 评论区",
-      "what": "评论发布时间和地点"
+      "what": "评论发布时间和地点",
+      "scope": {
+        "only": [
+          "question"
+        ]
+      }
     },
     {
       "id": "rule-1ah12k5",
-      "page": "question",
+      "page": "global",
       "sel": ".css-dvccr2",
       "at": "信息流 > 信息 > 顶部",
-      "what": "文章赞同人数"
+      "what": "文章赞同人数",
+      "scope": {
+        "only": [
+          "question"
+        ]
+      }
     },
     {
       "id": "rule-1g2xkcf",
-      "page": "question",
+      "page": "global",
       "sel": ".css-a3pqj1",
-      "at": "评论页",
-      "what": "评论框"
+      "at": "信息流 > 信息 > 评论区",
+      "what": "评论框",
+      "scope": {
+        "only": [
+          "question"
+        ]
+      }
     },
     {
       "id": "rule-ahyb7p",
-      "page": "question",
+      "page": "global",
       "sel": ".css-jghqwm",
       "at": "信息流 > 信息 > 底部",
-      "what": "继续追问"
+      "what": "继续追问",
+      "scope": {
+        "only": [
+          "question"
+        ]
+      }
     },
     {
       "id": "rule-1vma5ob",
