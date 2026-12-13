@@ -1,12 +1,42 @@
 {
   "id": "sehuatang",
   "name": "98 堂",
-  "hosts": ["sehuatang.net"],
+  "hosts": [
+    "sehuatang.net"
+  ],
   "pages": [
-    { "id": "forum", "label": "区页", "match": "^sehuatang\\.net/forum\\.php" }
+    {
+      "id": "forum",
+      "label": "区页",
+      "match": "^sehuatang\\.net/forum\\.php\\?(?:.*&)?mod=forumdisplay\\b"
+    },
+    {
+      "id": "thread",
+      "label": "帖子页",
+      "match": "^sehuatang\\.net/forum\\.php\\?(?:.*&)?mod=viewthread\\b"
+    }
   ],
   "style": [],
   "block": [
-    { "id": "rule-13i9wo9", "page": "forum", "sel": ".n5_zdtys>ul", "what": "通知" }
+    {
+      "id": "rule-13i9wo9",
+      "page": "forum",
+      "sel": ".n5_zdtys>ul",
+      "what": "通知"
+    },
+    {
+      "id": "sehuatang-thread-end-rating",
+      "page": "thread",
+      "sel": ".display > :nth-child(n+3):nth-child(-n+5)",
+      "at": "评论区 > END评分",
+      "what": "END评分"
+    },
+    {
+      "id": "sehuatang-thread-spacing",
+      "page": "thread",
+      "sel": ".card",
+      "at": "间隔",
+      "what": "间隔"
+    }
   ]
 }
