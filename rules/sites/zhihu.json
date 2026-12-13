@@ -398,7 +398,7 @@
       "id": "rule-dyetc9",
       "page": "global",
       "sel": ".ContentItem-actions > :nth-child(2)",
-      "at": "主要内容 > 具体回答 > 操作栏",
+      "at": "信息流 > 信息 > 操作栏",
       "what": "收紧回答操作按钮之间的空隙。",
       "css": {
         "margin-left": "0"
@@ -414,7 +414,7 @@
       "id": "rule-1d278uk",
       "page": "global",
       "sel": ".ContentItem-actions",
-      "at": "主要内容 > 具体回答",
+      "at": "信息流 > 信息",
       "what": "让回答底部操作栏与卡片内容边缘对齐。",
       "css": {
         "margin-left": "-16px",
@@ -431,7 +431,7 @@
       "id": "rule-27etwv",
       "page": "search",
       "sel": ".css-1qqx3d0 > :nth-child(2)",
-      "at": "主要内容 > 具体回答 > 操作栏",
+      "at": "信息流 > 信息 > 操作栏",
       "what": "收紧搜索结果操作按钮之间的空隙。",
       "css": {
         "margin-left": "0"
@@ -441,7 +441,7 @@
       "id": "rule-62a5cq",
       "page": "search",
       "sel": ".css-1qqx3d0",
-      "at": "主要内容 > 具体回答",
+      "at": "信息流 > 信息",
       "what": "让搜索结果底部操作栏与卡片内容边缘对齐。",
       "css": {
         "margin-left": "-16px",
@@ -589,7 +589,7 @@
       "id": "rule-1fdgis4",
       "page": "global",
       "sel": ".css-18opwoy",
-      "at": "主要内容 > 具体回答 > 评论区 > 评论",
+      "at": "信息流 > 信息 > 评论区 > 评论",
       "what": "评论中的回复和点赞区域",
       "hosts": [
         "www.zhihu.com"
@@ -599,7 +599,7 @@
       "id": "rule-j858y8",
       "page": "global",
       "sel": ".css-79elbk > :first-child",
-      "at": "主要内容 > 具体回答 > 评论区",
+      "at": "信息流 > 信息 > 评论区",
       "what": "评论回复框",
       "hosts": [
         "www.zhihu.com"
@@ -709,7 +709,7 @@
       "id": "rule-1hokv9d",
       "page": "global",
       "sel": ".ContentItem-actions > :first-child",
-      "at": "主要内容 > 具体回答 > 操作栏",
+      "at": "信息流 > 信息 > 操作栏",
       "what": "回答赞同和反对按钮",
       "hosts": [
         "www.zhihu.com"
@@ -724,7 +724,7 @@
       "id": "rule-xnb6e8",
       "page": "global",
       "sel": "[aria-label=\"喜欢\"]",
-      "at": "主要内容 > 具体回答 > 操作栏",
+      "at": "信息流 > 信息 > 操作栏",
       "what": "喜欢按钮",
       "hosts": [
         "www.zhihu.com"
@@ -734,7 +734,7 @@
       "id": "rule-hu0qw9",
       "page": "global",
       "sel": "[data-tooltip=\"解释这篇内容\"]",
-      "at": "主要内容 > 具体回答 > 操作栏",
+      "at": "信息流 > 信息 > 操作栏",
       "what": "解释按钮",
       "hosts": [
         "www.zhihu.com"
@@ -792,14 +792,14 @@
       "id": "rule-wr8vor",
       "page": "question",
       "sel": ".css-140jo2",
-      "at": "具体回答 > 评论区",
+      "at": "信息流 > 信息 > 评论区",
       "what": "评论发布时间和地点"
     },
     {
       "id": "rule-1ah12k5",
       "page": "question",
       "sel": ".css-dvccr2",
-      "at": "具体回答 > 顶部",
+      "at": "信息流 > 信息 > 顶部",
       "what": "文章赞同人数"
     },
     {
@@ -813,21 +813,21 @@
       "id": "rule-1nryx3m",
       "page": "question",
       "sel": ".css-kt4t4n",
-      "at": "具体回答 > 评论区",
+      "at": "信息流 > 信息 > 评论区",
       "what": "悬浮评论框"
     },
     {
       "id": "rule-ahyb7p",
       "page": "question",
       "sel": ".css-jghqwm",
-      "at": "具体回答 > 底部",
+      "at": "信息流 > 信息 > 底部",
       "what": "继续追问"
     },
     {
       "id": "rule-1vma5ob",
       "page": "search",
       "sel": ".css-1qqx3d0 > :first-child",
-      "at": "主要内容 > 具体回答 > 操作栏",
+      "at": "信息流 > 信息 > 操作栏",
       "what": "搜索结果赞同和反对按钮"
     },
     {
@@ -841,7 +841,7 @@
       "id": "zhihu-floating-comment-panel",
       "page": "global",
       "sel": ".css-1b13vaa",
-      "at": "主要内容 > 具体回答 > 评论区",
+      "at": "信息流 > 信息 > 评论区",
       "what": "悬浮评论框",
       "hosts": [
         "www.zhihu.com"
