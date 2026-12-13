@@ -12,7 +12,7 @@
     "GM_addValueChangeListener",
     "GM_info"
   ],
-  "repo": "hacempo/misc",
+  "repo": "hacempo/beautify",
   "branch": "master",
   "output": "dist/beautify.user.js"
 }
