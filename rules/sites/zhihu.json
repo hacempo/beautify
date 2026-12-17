@@ -47,7 +47,7 @@
       "id": "rule-1jbn32m",
       "page": "question",
       "sel": ".Question-main",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "让问题页主内容区域铺满可用宽度，并收紧内部栏间距。",
       "css": {
         "width": "100%",
@@ -64,7 +64,7 @@
       "id": "rule-utitj4",
       "page": "question",
       "sel": ".Question-mainColumn",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "让回答正文区域占据主栏的可用空间。",
       "css": {
         "width": "100%",
@@ -81,7 +81,7 @@
       "id": "rule-yw4txq",
       "page": "question",
       "sel": ".css-1gl8cva",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "让回答正文内层区域铺满宽度。",
       "css": {
         "width": "100%",
@@ -98,7 +98,7 @@
       "id": "rule-1v3ofhn",
       "page": "question",
       "sel": ".Question-main",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "清除主栏内部的列间距（gap / column-gap 设为 0）。",
       "css": {
         "gap": "0",
@@ -109,7 +109,7 @@
       "id": "rule-1g51y2s",
       "page": "question",
       "sel": ".Question-mainColumn",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "让正文主栏以弹性布局占满剩余空间并可收缩（flex: 1 1 0%）。",
       "css": {
         "flex": "1 1 0%"
@@ -119,7 +119,7 @@
       "id": "rule-c9q97",
       "page": "home",
       "sel": ".Topstory-container",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "让首页内容区域铺满可用宽度。",
       "css": {
         "width": "100%",
@@ -134,7 +134,7 @@
       "id": "rule-170a94j",
       "page": "home",
       "sel": ".Topstory-mainColumn",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "让首页信息流主栏扩展到可用宽度。",
       "css": {
         "width": "100%",
@@ -148,7 +148,7 @@
       "id": "rule-fkgec6",
       "page": "home",
       "sel": ".Topstory-mainColumnCard",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "让首页内容卡片铺满主栏。",
       "css": {
         "width": "100%",
@@ -161,7 +161,7 @@
       "id": "rule-1qcp460",
       "page": "home",
       "sel": ".Topstory-content",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "让首页信息流内容铺满主栏。",
       "css": {
         "width": "100%",
@@ -174,7 +174,7 @@
       "id": "rule-1giqk81",
       "page": "home",
       "sel": ".Topstory-recommend",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "让首页推荐内容铺满主栏。",
       "css": {
         "width": "100%",
@@ -187,7 +187,7 @@
       "id": "rule-1v40cqu",
       "page": "global",
       "sel": "div:has(> header.AppHeader)",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "让顶部导航栏与页面内容左右对齐，避免横向溢出。",
       "css": {
         "width": "var(--beautify-content-width)",
@@ -204,7 +204,7 @@
       "id": "rule-15wmj7g",
       "page": "global",
       "sel": "header.AppHeader",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "让顶部导航栏铺满可用宽度。",
       "css": {
         "width": "100%",
@@ -224,7 +224,7 @@
       "id": "rule-5oyxla",
       "page": "global",
       "sel": "header.AppHeader > div",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "让顶部导航栏内部内容充分利用可用宽度。",
       "css": {
         "width": "100%",
@@ -242,7 +242,7 @@
       "id": "rule-14hmbxs",
       "page": "global",
       "sel": "header.AppHeader > div > .css-51utkw",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "为顶部导航和搜索区域留出充足空间。",
       "css": {
         "width": "auto",
@@ -261,7 +261,7 @@
       "id": "rule-1ymiq09",
       "page": "global",
       "sel": "header.AppHeader > div > .css-51utkw > .css-51utkw",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "让顶部导航内容自然延展，不受多余宽度限制。",
       "css": {
         "width": "auto",
@@ -280,7 +280,7 @@
       "id": "rule-10qyskr",
       "page": "global",
       "sel": "header.AppHeader .css-1ndlr1n",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "避免顶部导航子区域被挤窄或撑出容器。",
       "css": {
         "max-width": "100%",
@@ -297,7 +297,7 @@
       "id": "rule-f2hq0w",
       "page": "global",
       "sel": ".css-x84wzl",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "让搜索区域灵活使用导航栏剩余空间，并靠右排列。",
       "css": {
         "min-width": "0",
@@ -316,7 +316,7 @@
       "id": "rule-11tp2e5",
       "page": "global",
       "sel": ".css-x84wzl .SearchBar",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "让顶部搜索框在较宽屏幕上保持舒适宽度。",
       "css": {
         "width": "clamp(400px, 52vw, 540px)",
@@ -335,7 +335,7 @@
       "id": "rule-nlgphn",
       "page": "global",
       "sel": ".css-x84wzl .SearchBar-tool",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "让搜索框工具区域铺满可用空间。",
       "css": {
         "width": "100%",
@@ -353,7 +353,7 @@
       "id": "rule-bz1rg5",
       "page": "global",
       "sel": ".css-14iuq0r",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "让顶部左侧区域不再受固定宽度限制。",
       "css": {
         "max-width": "none"
@@ -441,8 +441,8 @@
       "id": "rule-27etwv",
       "page": "search",
       "sel": ".css-1qqx3d0 > :nth-child(2)",
-      "at": "主栏 > 信息流 > 信息 > 操作栏",
-      "what": "收紧搜索结果操作按钮之间的空隙。",
+      "at": "主栏 > 信息流 > 信息",
+      "what": "操作栏：收紧搜索结果操作按钮之间的空隙。",
       "css": {
         "margin-left": "0"
       }
@@ -498,7 +498,7 @@
       "id": "zhihu-header-width",
       "page": "global",
       "sel": "div:has(> header.AppHeader)",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "让顶部导航栏与页面内容左右对齐，避免右侧出现横向溢出。",
       "scope": {
         "except": [
@@ -512,7 +512,7 @@
       "id": "rule-yrc8ik",
       "page": "zhuanlan",
       "sel": ".css-1ni4jcm, .css-c0fani, .css-kjzwqj",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "正文及其父级宽度拉伸到 100%",
       "css": {
         "width": "100%"
@@ -522,7 +522,7 @@
       "id": "rule-1frk4wu",
       "page": "zhuanlan",
       "sel": ".css-kjzwqj",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "正文父级左右内边距清零",
       "css": {
         "padding-left": "0",
@@ -533,7 +533,7 @@
       "id": "zhihu-people-header",
       "page": "people",
       "sel": ".PageHeader .ProfileMain-header",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "顶栏宽度铺满并清除内边距。",
       "css": {
         "padding": "0",
@@ -544,7 +544,7 @@
       "id": "zhihu-people-profile",
       "page": "people",
       "sel": ".ProfileHeader",
-      "at": "主要内容 > 个人信息",
+      "at": "主栏 > 个人信息",
       "what": "个人信息区域铺满宽度并清除内边距。",
       "css": {
         "width": "100%",
@@ -555,7 +555,7 @@
       "id": "zhihu-people-main",
       "page": "people",
       "sel": ".Profile-main",
-      "at": "主要内容 > 动态",
+      "at": "主栏 > 动态",
       "what": "动态区域铺满宽度并清除内边距。",
       "css": {
         "padding": "0",
@@ -566,7 +566,7 @@
       "id": "zhihu-people-main-column",
       "page": "people",
       "sel": ".Profile-mainColumn",
-      "at": "主要内容 > 动态 > 正文",
+      "at": "主栏 > 动态 > 正文",
       "what": "让动态正文占据剩余空间。",
       "css": {
         "flex": "1"
@@ -671,7 +671,7 @@
       "id": "rule-1q27jml",
       "page": "global",
       "sel": "[aria-label=\"知乎\"]",
-      "at": "顶栏 > 左边",
+      "at": "顶部 > 搜索栏 > 左边",
       "what": "知乎 Logo",
       "hosts": [
         "www.zhihu.com"
@@ -681,7 +681,7 @@
       "id": "rule-e691bx",
       "page": "global",
       "sel": "[href=\"https://www.zhihu.com/column-square\"]",
-      "at": "顶栏 > 左边",
+      "at": "顶部 > 搜索栏 > 左边",
       "what": "专栏入口",
       "hosts": [
         "www.zhihu.com"
@@ -691,7 +691,7 @@
       "id": "rule-1r9cnkz",
       "page": "global",
       "sel": "[href=\"https://www.zhihu.com/ring-feeds\"]",
-      "at": "顶栏 > 左边",
+      "at": "顶部 > 搜索栏 > 左边",
       "what": "圈子入口",
       "hosts": [
         "www.zhihu.com"
@@ -701,7 +701,7 @@
       "id": "rule-c2mu8x",
       "page": "global",
       "sel": ".css-53paqb",
-      "at": "顶栏",
+      "at": "顶部 > 搜索栏",
       "what": "导航分隔线",
       "hosts": [
         "www.zhihu.com"
@@ -711,7 +711,7 @@
       "id": "rule-1szebm6",
       "page": "global",
       "sel": "[href=\"https://www.zhihu.com/project-square\"]",
-      "at": "顶栏 > 右边",
+      "at": "顶部 > 搜索栏 > 右边",
       "what": "AI Works 入口",
       "hosts": [
         "www.zhihu.com"
@@ -721,7 +721,7 @@
       "id": "rule-ak9red",
       "page": "global",
       "sel": "[href=\"https://www.zhihu.com/fiore/h5/vip-web\"]",
-      "at": "顶栏 > 右边",
+      "at": "顶部 > 搜索栏 > 右边",
       "what": "故事入口",
       "hosts": [
         "www.zhihu.com"
@@ -731,7 +731,7 @@
       "id": "rule-o2ty4m",
       "page": "global",
       "sel": "[href=\"https://zhida.zhihu.com/\"]",
-      "at": "顶栏 > 右边",
+      "at": "顶部 > 搜索栏 > 右边",
       "what": "直答入口",
       "hosts": [
         "www.zhihu.com"
@@ -741,7 +741,7 @@
       "id": "rule-1rhd5wr",
       "page": "global",
       "sel": ".SearchBar-askContainer",
-      "at": "顶栏 > 右边",
+      "at": "顶部 > 搜索栏 > 右边",
       "what": "发布入口",
       "hosts": [
         "www.zhihu.com"
@@ -751,7 +751,7 @@
       "id": "rule-rnd2bm",
       "page": "global",
       "sel": ".css-1vbrp2j",
-      "at": "顶栏 > 右边",
+      "at": "顶部 > 搜索栏 > 右边",
       "what": "消息和私信入口",
       "hosts": [
         "www.zhihu.com"
@@ -761,7 +761,7 @@
       "id": "rule-twwzao",
       "page": "global",
       "sel": ".css-ruapjk",
-      "at": "顶栏 > 右边",
+      "at": "顶部 > 搜索栏 > 右边",
       "what": "头像入口",
       "hosts": [
         "www.zhihu.com"
@@ -827,7 +827,7 @@
       "id": "rule-6cnp31",
       "page": "home",
       "sel": ".WriteArea",
-      "at": "主要内容",
+      "at": "主栏",
       "what": "写回答区域"
     },
     {
@@ -880,15 +880,15 @@
       "id": "rule-1vma5ob",
       "page": "search",
       "sel": ".css-1qqx3d0 > :first-child",
-      "at": "信息流 > 信息 > 操作栏",
-      "what": "搜索结果赞同和反对按钮"
+      "at": "主栏 > 信息流 > 信息 > 操作栏",
+      "what": "赞同/反对"
     },
     {
       "id": "rule-613v5n",
       "page": "search",
       "sel": ".css-1k7kjr8",
-      "at": "主要内容",
-      "what": "AI 直答"
+      "at": "主栏 > 信息流",
+      "what": "知乎直答"
     },
     {
       "id": "zhihu-floating-comment-panel",
@@ -920,21 +920,20 @@
       "id": "zhihu-search-hot-words",
       "page": "global",
       "sel": "#Popover1-toggle",
-      "at": "顶栏 > 右边",
+      "at": "顶部 > 搜索栏 > 右边",
       "what": "搜索热词"
     },
     {
       "id": "zhihu-search-direct-answer-block",
       "page": "search",
       "sel": ".css-shliqe",
-      "at": "主栏 > 信息流 > 知乎直答",
+      "at": "主栏 > 信息流",
       "what": "知乎直答"
     },
     {
       "id": "zhihu-search-right-column-block",
       "page": "search",
       "sel": ".css-1m4ta6s",
-      "at": "右栏",
       "what": "右栏"
     }
   ]
