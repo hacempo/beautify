@@ -34,12 +34,12 @@
     {
       "id": "collection",
       "label": "收藏详情",
-      "match": "^www\\\\.zhihu\\\\.com/collection/"
+      "match": "^www\\.zhihu\\.com/collection/"
     },
     {
       "id": "collections",
       "label": "收藏列表",
-      "match": "^www\\\\.zhihu\\\\.com/collections/"
+      "match": "^www\\.zhihu\\.com/collections/"
     }
   ],
   "style": [
